@@ -290,9 +290,3 @@ Evaluates a player's Level 5 metric framework using `claude-sonnet-4-6`.
 - **Email**: Pushprajgirase498@gmail.com
 - **LinkedIn**: www.linkedin.com/in/pushpraj-girase
 - **GitHub**: https://github.com/PushprajGirase/Metric_Quest.git
- M e t r i c _ Q u e s t 
- 
- #   M e t r i c _ Q u e s t 
- 
- #   M e t r i c _ Q u e s t  
- 
