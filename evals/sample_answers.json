@@ -1,0 +1,322 @@
+[
+  {
+    "id": 1,
+    "quality": "good",
+    "productDescription": "Swiggy is a food delivery platform in India where users can order from local restaurants and get food delivered to their doorstep within 30-45 minutes.",
+    "northStar": "Orders per active user per month",
+    "inputMetrics": [
+      "Average delivery time (minutes)",
+      "Restaurant selection size per city",
+      "Repeat order rate within 7 days"
+    ],
+    "guardrails": [
+      "Order cancellation rate < 5%",
+      "Food quality complaint rate < 2%"
+    ],
+    "expectedScoreRange": [75, 100]
+  },
+  {
+    "id": 2,
+    "quality": "good",
+    "productDescription": "Duolingo is a language-learning app that teaches vocabulary and grammar through bite-sized gamified lessons, streaks, and social competition.",
+    "northStar": "Daily active learners who complete at least one lesson",
+    "inputMetrics": [
+      "Lesson completion rate",
+      "Streak retention rate (users maintaining 7+ day streaks)",
+      "New vocabulary words practiced per session"
+    ],
+    "guardrails": [
+      "Session length cap (lessons shouldn't exceed 10 mins to prevent burnout)",
+      "Frustration exit rate < 8% (users quitting mid-lesson)"
+    ],
+    "expectedScoreRange": [78, 100]
+  },
+  {
+    "id": 3,
+    "quality": "good",
+    "productDescription": "Robinhood is a commission-free stock trading app targeting retail investors who want to buy/sell stocks, ETFs, and crypto without paying brokerage fees.",
+    "northStar": "Monthly trading users who execute at least one trade",
+    "inputMetrics": [
+      "Portfolio diversity score (number of distinct assets held)",
+      "Time from sign-up to first trade",
+      "Assets under management per user"
+    ],
+    "guardrails": [
+      "High-risk trade warning dismissal rate < 20%",
+      "Customer support escalation rate for failed transactions < 1%"
+    ],
+    "expectedScoreRange": [72, 100]
+  },
+  {
+    "id": 4,
+    "quality": "good",
+    "productDescription": "Calm is a meditation and sleep app offering guided meditations, sleep stories, and breathing exercises to reduce stress and improve mental wellness.",
+    "northStar": "Weekly sessions completed per paying subscriber",
+    "inputMetrics": [
+      "Meditation completion rate (started vs finished)",
+      "Sleep story listening rate",
+      "7-day return rate after first session"
+    ],
+    "guardrails": [
+      "Subscription cancellation rate < 3% per month",
+      "Content diversity (users shouldn't rely on a single meditation > 60% of sessions)"
+    ],
+    "expectedScoreRange": [74, 100]
+  },
+  {
+    "id": 5,
+    "quality": "good",
+    "productDescription": "Strava is a fitness tracking app for runners and cyclists. Users log workouts via GPS, compete on segment leaderboards, and follow other athletes' activities.",
+    "northStar": "Weekly workout logs per active user",
+    "inputMetrics": [
+      "GPS activity upload rate (workouts logged per week)",
+      "Segment completion rate (users attempting public leaderboards)",
+      "Social follow graph density (average followers per user)"
+    ],
+    "guardrails": [
+      "Privacy complaint rate < 0.5% (from route/location exposure)",
+      "App crash rate during active workout recording < 0.1%"
+    ],
+    "expectedScoreRange": [76, 100]
+  },
+  {
+    "id": 6,
+    "quality": "good",
+    "productDescription": "Airbnb is a home-sharing marketplace where hosts list properties and guests book short-term stays. The platform takes a service fee from both host and guest.",
+    "northStar": "Nights booked per active guest per quarter",
+    "inputMetrics": [
+      "Search-to-booking conversion rate",
+      "Host response rate within 24 hours",
+      "New listings activated per week"
+    ],
+    "guardrails": [
+      "Guest safety incident report rate < 0.01% per booking",
+      "Host payout failure rate < 0.5%"
+    ],
+    "expectedScoreRange": [73, 100]
+  },
+  {
+    "id": 7,
+    "quality": "good",
+    "productDescription": "Khan Academy is a free online education platform offering video lessons and practice exercises in math, science, and humanities for students K-12 and beyond.",
+    "northStar": "Mastery points earned per active student per week",
+    "inputMetrics": [
+      "Exercise completion rate per subject",
+      "Video watch-through rate (% watched to completion)",
+      "Days to first mastery badge in a new subject"
+    ],
+    "guardrails": [
+      "Student frustration exit rate (abandon exercise mid-attempt) < 10%",
+      "Incorrect answer rate after hints shown < 40%"
+    ],
+    "expectedScoreRange": [77, 100]
+  },
+  {
+    "id": 8,
+    "quality": "vague",
+    "productDescription": "A social media platform where people can share content and connect with others.",
+    "northStar": "Total daily active users",
+    "inputMetrics": [
+      "Overall engagement",
+      "Number of posts",
+      "User growth"
+    ],
+    "guardrails": [
+      "Keep users happy",
+      "Avoid bad content"
+    ],
+    "expectedScoreRange": [35, 60]
+  },
+  {
+    "id": 9,
+    "quality": "vague",
+    "productDescription": "An e-commerce website that sells products online to customers.",
+    "northStar": "Monthly revenue",
+    "inputMetrics": [
+      "Website traffic",
+      "Conversion rate",
+      "Customer satisfaction"
+    ],
+    "guardrails": [
+      "No fraud",
+      "Good customer service"
+    ],
+    "expectedScoreRange": [38, 62]
+  },
+  {
+    "id": 10,
+    "quality": "vague",
+    "productDescription": "A health app that helps users track their health and wellness goals.",
+    "northStar": "Number of app opens per day",
+    "inputMetrics": [
+      "Steps tracked",
+      "Notifications sent",
+      "Features used"
+    ],
+    "guardrails": [
+      "No crashes",
+      "Data privacy"
+    ],
+    "expectedScoreRange": [30, 55]
+  },
+  {
+    "id": 11,
+    "quality": "vague",
+    "productDescription": "An online gaming platform for casual gamers of all ages.",
+    "northStar": "Total session time across all users",
+    "inputMetrics": [
+      "Games played",
+      "Time in app",
+      "In-app purchases"
+    ],
+    "guardrails": [
+      "No cheating",
+      "Positive community"
+    ],
+    "expectedScoreRange": [32, 58]
+  },
+  {
+    "id": 12,
+    "quality": "vague",
+    "productDescription": "A fintech startup building tools to help people manage their money better.",
+    "northStar": "Monthly active users",
+    "inputMetrics": [
+      "Transactions processed",
+      "User feedback",
+      "Feature adoption"
+    ],
+    "guardrails": [
+      "Security",
+      "Regulatory compliance"
+    ],
+    "expectedScoreRange": [33, 57]
+  },
+  {
+    "id": 13,
+    "quality": "vague",
+    "productDescription": "A video streaming service with movies and TV shows available on demand.",
+    "northStar": "Total hours streamed",
+    "inputMetrics": [
+      "Content library size",
+      "New subscribers",
+      "Ratings given"
+    ],
+    "guardrails": [
+      "Video quality",
+      "Buffering complaints"
+    ],
+    "expectedScoreRange": [36, 60]
+  },
+  {
+    "id": 14,
+    "quality": "vague",
+    "productDescription": "A productivity tool that helps teams collaborate on documents and projects remotely.",
+    "northStar": "Number of documents created",
+    "inputMetrics": [
+      "Active teams",
+      "Messages sent",
+      "Login frequency"
+    ],
+    "guardrails": [
+      "Uptime",
+      "Data loss prevention"
+    ],
+    "expectedScoreRange": [34, 59]
+  },
+  {
+    "id": 15,
+    "quality": "wrong",
+    "productDescription": "Spotify is a music streaming app where users discover and play music from millions of artists, create playlists, and share songs with friends.",
+    "northStar": "Total number of songs in the library",
+    "inputMetrics": [
+      "Press mentions per month",
+      "Number of awards won",
+      "Social media followers"
+    ],
+    "guardrails": [
+      "Stock price stability",
+      "Executive satisfaction score"
+    ],
+    "expectedScoreRange": [0, 25]
+  },
+  {
+    "id": 16,
+    "quality": "wrong",
+    "productDescription": "A hospital patient management system used by nurses and doctors to track patient records, schedule appointments, and manage prescriptions.",
+    "northStar": "Number of patients who leave 5-star reviews on Google",
+    "inputMetrics": [
+      "Doctor's personal Twitter followers",
+      "Hospital building square footage",
+      "Number of parking spots available"
+    ],
+    "guardrails": [
+      "CEO must approve all changes",
+      "Office plants must be watered weekly"
+    ],
+    "expectedScoreRange": [0, 20]
+  },
+  {
+    "id": 17,
+    "quality": "wrong",
+    "productDescription": "A ride-hailing app like Uber where drivers pick up passengers and get paid per trip.",
+    "northStar": "Number of countries the app is available in",
+    "inputMetrics": [
+      "Number of TV commercials aired",
+      "Investor funding rounds completed",
+      "Office headcount"
+    ],
+    "guardrails": [
+      "Must have a cool logo",
+      "App icon should be recognizable"
+    ],
+    "expectedScoreRange": [0, 22]
+  },
+  {
+    "id": 18,
+    "quality": "wrong",
+    "productDescription": "An online tutoring platform connecting students with certified tutors for one-on-one live video sessions in subjects like math, science, and coding.",
+    "northStar": "Total number of tutors registered on the platform (supply side)",
+    "inputMetrics": [
+      "Tutor profile photo quality rating",
+      "Number of blog posts published",
+      "Platform homepage bounce rate"
+    ],
+    "guardrails": [
+      "Tutor's personal social media accounts should be active",
+      "Sessions must be 60 minutes exactly"
+    ],
+    "expectedScoreRange": [0, 28]
+  },
+  {
+    "id": 19,
+    "quality": "wrong",
+    "productDescription": "A personal finance app that helps users budget, track spending, and set savings goals by linking their bank accounts.",
+    "northStar": "Total dollars tracked across all users (a vanity aggregate)",
+    "inputMetrics": [
+      "Number of linked bank accounts (not actionable behavior)",
+      "Press releases sent to journalists",
+      "App Store screenshot views"
+    ],
+    "guardrails": [
+      "Founder must personally review every user complaint",
+      "Dashboard color scheme must match brand guidelines"
+    ],
+    "expectedScoreRange": [0, 24]
+  },
+  {
+    "id": 20,
+    "quality": "wrong",
+    "productDescription": "A B2B SaaS project management tool used by software engineering teams to manage sprints, bugs, and release cycles (similar to Jira).",
+    "northStar": "Number of features shipped by the product team itself",
+    "inputMetrics": [
+      "Number of PowerPoint decks created about the product",
+      "Booth size at trade shows",
+      "Number of integrations listed on the website (regardless of usage)"
+    ],
+    "guardrails": [
+      "Sales team NPS (irrelevant to end-user product success)",
+      "Office Wi-Fi speed"
+    ],
+    "expectedScoreRange": [0, 26]
+  }
+]

@@ -1,0 +1,551 @@
+[
+  {
+    "id": "swiggy",
+    "name": "Swiggy",
+    "icon": "🍔",
+    "color": "#FC8019",
+    "description": "India's leading food delivery app connecting hungry customers with local restaurants for quick doorstep delivery.",
+    "businessGoal": "Maximize the number of orders delivered per month while ensuring customer satisfaction and restaurant partner retention.",
+    "northStar": {
+      "metric": "Orders per active user per month",
+      "explanation": "This captures both engagement depth and repeat behavior. A user who orders more frequently indicates product-market fit, good restaurant selection, and reliable delivery."
+    },
+    "northStarOptions": [
+      {
+        "metric": "Orders per active user per month",
+        "correct": true,
+        "feedback": "This directly measures how engaged users are with the core value — getting food delivered. It's actionable, measurable, and tied to revenue."
+      },
+      {
+        "metric": "Total app downloads",
+        "correct": false,
+        "type": "vanity",
+        "feedback": "Downloads don't mean usage. A million downloads with 1% ordering is worse than 100K downloads with 50% ordering. Classic vanity metric!"
+      },
+      {
+        "metric": "Average delivery time",
+        "correct": false,
+        "type": "lagging",
+        "feedback": "Delivery time matters, but it's an operational metric, not a North Star. It's one input to satisfaction, not the outcome you're optimizing for."
+      },
+      {
+        "metric": "Number of restaurant partners",
+        "correct": false,
+        "type": "narrow",
+        "feedback": "More restaurants help, but supply alone doesn't guarantee demand. You could have 10,000 restaurants and zero orders."
+      },
+      {
+        "metric": "Customer support tickets resolved",
+        "correct": false,
+        "type": "vanity",
+        "feedback": "Resolving tickets is reactive. Fewer tickets is better than more resolved ones. This doesn't measure the core value delivered."
+      }
+    ],
+    "metricTree": {
+      "northStar": "Orders per active user per month",
+      "branches": [
+        {
+          "category": "Activation",
+          "metrics": ["First order within 7 days", "Account setup completion rate"],
+          "description": "Getting new users to experience core value"
+        },
+        {
+          "category": "Frequency",
+          "metrics": ["Sessions per week", "Reorder rate within 14 days"],
+          "description": "How often users come back to order"
+        },
+        {
+          "category": "Retention",
+          "metrics": ["Day 30 retention rate", "Monthly active users trend"],
+          "description": "Users who stick around over time"
+        },
+        {
+          "category": "Monetization",
+          "metrics": ["Average order value", "Delivery fee acceptance rate"],
+          "description": "Revenue generated per transaction"
+        }
+      ],
+      "distractors": ["Social media followers", "App store rating", "Total revenue", "Employee count"]
+    },
+    "guardrails": {
+      "scenario": "Swiggy launches 'Flash 10' — guaranteed delivery in 10 minutes with a smaller menu. Orders spike 40% in pilot cities!",
+      "hiddenProblem": "Delivery partners are exhausted, accident rate is up 3x, and restaurant complaints about quality pressure have doubled.",
+      "correctGuardrails": [
+        { "metric": "Delivery partner accident rate", "why": "Safety can never be traded for speed. This guardrail protects people." },
+        { "metric": "Restaurant partner churn rate", "why": "If restaurants leave due to pressure, the menu shrinks and orders will eventually drop." },
+        { "metric": "Customer complaint rate", "why": "Fast but cold food leads to refunds, bad reviews, and long-term churn." }
+      ],
+      "wrongGuardrails": [
+        { "metric": "Number of push notifications sent", "why": "This is a marketing output metric, not a guardrail against harmful growth." },
+        { "metric": "App crash rate", "why": "Important for engineering, but unrelated to the Flash 10 growth hack risks." }
+      ]
+    },
+    "metricDrop": {
+      "metric": "Orders per active user per month",
+      "dropPercent": 22,
+      "timeframe": "Last 2 weeks",
+      "segments": [
+        { "name": "Platform", "options": [
+          { "value": "iOS", "change": -5, "isClue": false },
+          { "value": "Android", "change": -28, "isClue": true, "detail": "Major drop on Android — let's dig deeper!" }
+        ]},
+        { "name": "City", "options": [
+          { "value": "Mumbai", "change": -8, "isClue": false },
+          { "value": "Bangalore", "change": -35, "isClue": true, "detail": "Bangalore Android users are most affected!" },
+          { "value": "Delhi", "change": -6, "isClue": false }
+        ]},
+        { "name": "Funnel Step", "options": [
+          { "value": "App Open", "change": -10, "isClue": false },
+          { "value": "Search / Browse", "change": -12, "isClue": false },
+          { "value": "Add to Cart", "change": -15, "isClue": false },
+          { "value": "Checkout → Payment", "change": -52, "isClue": true, "detail": "Massive drop at checkout! Payment flow is broken." }
+        ]},
+        { "name": "Time", "options": [
+          { "value": "Before Nov 1", "change": 0, "isClue": false },
+          { "value": "After Nov 1", "change": -35, "isClue": true, "detail": "Drop started exactly Nov 1 — check what shipped!" }
+        ]}
+      ],
+      "rootCause": "A payment gateway SDK update on Nov 1 broke UPI payments on Android in Bangalore. The checkout-to-payment conversion dropped 52% for affected users.",
+      "optimalClicks": 4
+    }
+  },
+  {
+    "id": "spotify",
+    "name": "Spotify",
+    "icon": "🎵",
+    "color": "#1DB954",
+    "description": "The world's largest music streaming platform offering millions of songs, podcasts, and personalized playlists.",
+    "businessGoal": "Increase the time users spend listening and convert free users to premium subscribers.",
+    "northStar": {
+      "metric": "Time spent listening per user per week",
+      "explanation": "Listening time captures the core value — enjoying music. More listening means better recommendations, more engagement, and higher conversion to premium."
+    },
+    "northStarOptions": [
+      {
+        "metric": "Time spent listening per user per week",
+        "correct": true,
+        "feedback": "Listening time directly measures the core value Spotify provides. Users who listen more are happier, more engaged, and more likely to convert to premium."
+      },
+      {
+        "metric": "Total songs in library",
+        "correct": false,
+        "type": "vanity",
+        "feedback": "Having 100 million songs means nothing if users can't find what they love. Supply without engagement is just inventory."
+      },
+      {
+        "metric": "Premium subscriber count",
+        "correct": false,
+        "type": "lagging",
+        "feedback": "Subscriber count is a business outcome, not a leading indicator. It's the result of good engagement, not the driver of it."
+      },
+      {
+        "metric": "Number of playlists created",
+        "correct": false,
+        "type": "narrow",
+        "feedback": "Playlist creation is one engagement signal, but many users never create playlists and still love Spotify. Too narrow to be the North Star."
+      },
+      {
+        "metric": "Ad revenue per free user",
+        "correct": false,
+        "type": "lagging",
+        "feedback": "Ad revenue is a monetization outcome. Optimizing for it might mean more ads, which hurts user experience and listening time."
+      }
+    ],
+    "metricTree": {
+      "northStar": "Time spent listening per user per week",
+      "branches": [
+        {
+          "category": "Activation",
+          "metrics": ["First playlist follow in 24 hours", "First 10 songs played"],
+          "description": "Getting new users hooked on music discovery"
+        },
+        {
+          "category": "Frequency",
+          "metrics": ["Daily active listeners / Monthly active listeners", "Sessions per day"],
+          "description": "How regularly users come back to listen"
+        },
+        {
+          "category": "Retention",
+          "metrics": ["Week 4 retention rate", "Premium renewal rate"],
+          "description": "Users who keep listening month after month"
+        },
+        {
+          "category": "Monetization",
+          "metrics": ["Free to premium conversion rate", "Average revenue per user"],
+          "description": "Turning engagement into sustainable revenue"
+        }
+      ],
+      "distractors": ["Instagram followers", "App size in MB", "Number of countries launched", "Total artists on platform"]
+    },
+    "guardrails": {
+      "scenario": "Spotify introduces auto-playing trending podcasts after every album ends. Listening time jumps 30%!",
+      "hiddenProblem": "Users feel tricked, skip rates on auto-play hit 80%, and premium cancellation requests rise as users feel they're losing control.",
+      "correctGuardrails": [
+        { "metric": "Skip rate on auto-play content", "why": "High skip rates mean users don't actually want the content — the listening time is hollow." },
+        { "metric": "Premium cancellation rate", "why": "If a feature drives paying users away, the revenue impact far outweighs the engagement gain." },
+        { "metric": "User-reported satisfaction score", "why": "Subjective satisfaction catches experience damage that behavioral metrics might miss." }
+      ],
+      "wrongGuardrails": [
+        { "metric": "Number of podcasts available", "why": "Content library size doesn't measure whether auto-play is harming user experience." },
+        { "metric": "Server uptime percentage", "why": "Infrastructure reliability isn't related to the auto-play growth hack concern." }
+      ]
+    },
+    "metricDrop": {
+      "metric": "Time spent listening per user per week",
+      "dropPercent": 18,
+      "timeframe": "Last 3 weeks",
+      "segments": [
+        { "name": "Platform", "options": [
+          { "value": "Mobile", "change": -20, "isClue": true, "detail": "Mobile users are most affected — desktop is stable." },
+          { "value": "Desktop", "change": -3, "isClue": false },
+          { "value": "Smart Speaker", "change": -2, "isClue": false }
+        ]},
+        { "name": "User Segment", "options": [
+          { "value": "Free Users", "change": -32, "isClue": true, "detail": "Free users dropped massively! Premium users are fine." },
+          { "value": "Premium Users", "change": -4, "isClue": false }
+        ]},
+        { "name": "Feature", "options": [
+          { "value": "Music", "change": -8, "isClue": false },
+          { "value": "Podcasts", "change": -5, "isClue": false },
+          { "value": "Discover Weekly", "change": -45, "isClue": true, "detail": "Discover Weekly plays crashed — recommendations broken?" }
+        ]},
+        { "name": "Time", "options": [
+          { "value": "Before Oct 15", "change": 0, "isClue": false },
+          { "value": "After Oct 15", "change": -30, "isClue": true, "detail": "Started mid-October — coincides with the ad format change." }
+        ]}
+      ],
+      "rootCause": "A new full-screen video ad format introduced Oct 15 for free mobile users interrupts Discover Weekly playback every 3 songs, causing 45% of free users to abandon their session.",
+      "optimalClicks": 4
+    }
+  },
+  {
+    "id": "duolingo",
+    "name": "Duolingo",
+    "icon": "🦉",
+    "color": "#58CC02",
+    "description": "A gamified language learning app that makes learning a new language fun through bite-sized lessons, streaks, and social features.",
+    "businessGoal": "Maximize the number of users who maintain a daily learning habit and progress through language courses.",
+    "northStar": {
+      "metric": "Daily active learners who complete a lesson (DALs)",
+      "explanation": "A user who completes at least one lesson daily is actively learning. This metric captures both habit formation and meaningful engagement with the core product."
+    },
+    "northStarOptions": [
+      {
+        "metric": "Daily active learners who complete a lesson (DALs)",
+        "correct": true,
+        "feedback": "This is literally Duolingo's actual North Star! It measures daily habit + meaningful action (completing a lesson, not just opening the app)."
+      },
+      {
+        "metric": "Total registered users",
+        "correct": false,
+        "type": "vanity",
+        "feedback": "500 million registered users sounds great in a press release, but most never return after day 1. Registrations ≠ learning."
+      },
+      {
+        "metric": "Average lesson score",
+        "correct": false,
+        "type": "narrow",
+        "feedback": "Lesson scores measure accuracy in one session, not whether users come back daily. You could score 100% once and never return."
+      },
+      {
+        "metric": "Longest streak in the app",
+        "correct": false,
+        "type": "narrow",
+        "feedback": "One user with a 3000-day streak doesn't help if 99% of users quit in week 1. This is an individual metric, not a population-level North Star."
+      },
+      {
+        "metric": "Revenue per subscriber",
+        "correct": false,
+        "type": "lagging",
+        "feedback": "Revenue follows engagement. If users learn daily and love it, monetization follows. Optimizing revenue directly can hurt the learning experience."
+      }
+    ],
+    "metricTree": {
+      "northStar": "Daily active learners who complete a lesson (DALs)",
+      "branches": [
+        {
+          "category": "Activation",
+          "metrics": ["First lesson completed within 1 hour of signup", "Language course selected"],
+          "description": "Getting new users to experience the aha moment"
+        },
+        {
+          "category": "Frequency",
+          "metrics": ["Streak length (consecutive days)", "Push notification open rate"],
+          "description": "Building the daily habit loop"
+        },
+        {
+          "category": "Retention",
+          "metrics": ["Day 14 retention rate", "Streak restore usage"],
+          "description": "Keeping learners engaged week after week"
+        },
+        {
+          "category": "Monetization",
+          "metrics": ["Super Duolingo conversion rate", "Ad views per free session"],
+          "description": "Sustainable revenue to fund the mission"
+        }
+      ],
+      "distractors": ["Twitter mentions", "Number of languages offered", "App store ranking", "Total XP awarded"]
+    },
+    "guardrails": {
+      "scenario": "Duolingo makes lesson difficulty 50% easier. DALs jump 25% as more users complete lessons and maintain streaks!",
+      "hiddenProblem": "Users aren't actually learning. Test scores on independent language assessments drop, and advanced users churn because content feels too easy.",
+      "correctGuardrails": [
+        { "metric": "Lesson accuracy on new (unlearned) content", "why": "If accuracy on new content is too high, lessons are too easy and users aren't being challenged enough to learn." },
+        { "metric": "Advanced user (level 5+) churn rate", "why": "Losing power users who want real learning signals the product is dumbing down too much." },
+        { "metric": "Course completion rate (reaching B1 level)", "why": "The ultimate goal is fluency. If more daily users doesn't lead to more completions, the learning is shallow." }
+      ],
+      "wrongGuardrails": [
+        { "metric": "Time spent in app per session", "why": "More time could mean users are confused or distracted, not that they're learning more." },
+        { "metric": "Number of friend referrals", "why": "Social sharing doesn't measure whether the easier lessons are actually teaching effectively." }
+      ]
+    },
+    "metricDrop": {
+      "metric": "Daily active learners who complete a lesson (DALs)",
+      "dropPercent": 15,
+      "timeframe": "Last 10 days",
+      "segments": [
+        { "name": "Platform", "options": [
+          { "value": "iOS", "change": -16, "isClue": false },
+          { "value": "Android", "change": -14, "isClue": false },
+          { "value": "Web", "change": -15, "isClue": false }
+        ]},
+        { "name": "User Segment", "options": [
+          { "value": "New Users (< 7 days)", "change": -8, "isClue": false },
+          { "value": "Streak Users (7+ day streak)", "change": -28, "isClue": true, "detail": "Loyal streak users are dropping! Something broke their habit." }
+        ]},
+        { "name": "Feature", "options": [
+          { "value": "Lesson completion", "change": -10, "isClue": false },
+          { "value": "Streak freeze purchases", "change": 180, "isClue": true, "detail": "Streak freezes spiked 180%! Users are preserving streaks without doing lessons." },
+          { "value": "Leaderboard participation", "change": -20, "isClue": false }
+        ]},
+        { "name": "Time", "options": [
+          { "value": "Before Nov 5", "change": 0, "isClue": false },
+          { "value": "After Nov 5", "change": -25, "isClue": true, "detail": "Sharp drop on Nov 5 — what changed?" }
+        ]}
+      ],
+      "rootCause": "On Nov 5, Duolingo increased daily lesson requirements from 1 lesson to 3 lessons to count toward streak maintenance. Users with limited time are using streak freezes instead of completing the harder requirement, leading to a DAL drop despite preserved streaks.",
+      "optimalClicks": 3
+    }
+  },
+  {
+    "id": "uber",
+    "name": "Uber",
+    "icon": "🚗",
+    "color": "#000000",
+    "description": "A ride-hailing platform connecting riders who need to get somewhere with drivers who can take them, available in hundreds of cities worldwide.",
+    "businessGoal": "Maximize completed rides while keeping both riders and drivers satisfied with the experience.",
+    "northStar": {
+      "metric": "Completed rides per active rider per month",
+      "explanation": "This measures whether riders are getting reliable, quality rides that make them come back. It captures both supply reliability and demand satisfaction."
+    },
+    "northStarOptions": [
+      {
+        "metric": "Completed rides per active rider per month",
+        "correct": true,
+        "feedback": "Completed rides (not requested!) per active rider shows real value delivery. It means a driver was available, the ride happened, and the rider keeps coming back."
+      },
+      {
+        "metric": "Total registered drivers",
+        "correct": false,
+        "type": "vanity",
+        "feedback": "Registered drivers who never go online are useless. What matters is active drivers completing rides, not accounts created."
+      },
+      {
+        "metric": "Gross bookings (total fare value)",
+        "correct": false,
+        "type": "lagging",
+        "feedback": "Gross bookings follow from ride volume and pricing. It can grow by raising prices, which would actually hurt rider satisfaction and long-term growth."
+      },
+      {
+        "metric": "Average rider rating",
+        "correct": false,
+        "type": "narrow",
+        "feedback": "Ratings are heavily inflated (most are 5 stars) and only measure one dimension. They don't capture whether users keep riding."
+      },
+      {
+        "metric": "Surge pricing frequency",
+        "correct": false,
+        "type": "narrow",
+        "feedback": "Surge pricing is a supply-demand balancing mechanism. More surge usually means supply problems, which isn't a positive outcome to maximize."
+      }
+    ],
+    "metricTree": {
+      "northStar": "Completed rides per active rider per month",
+      "branches": [
+        {
+          "category": "Activation",
+          "metrics": ["First ride within 7 days of signup", "Payment method added"],
+          "description": "Getting new riders to complete their first trip"
+        },
+        {
+          "category": "Frequency",
+          "metrics": ["Rides per week per active rider", "Request-to-ride conversion rate"],
+          "description": "How often riders use Uber instead of alternatives"
+        },
+        {
+          "category": "Retention",
+          "metrics": ["Day 30 rider retention", "Driver retention (active 4+ weeks)"],
+          "description": "Both sides of the marketplace returning"
+        },
+        {
+          "category": "Monetization",
+          "metrics": ["Average fare per ride", "Take rate (Uber's commission %)"],
+          "description": "Revenue per transaction on the platform"
+        }
+      ],
+      "distractors": ["Twitter followers", "Cities launched", "Total app sessions", "Press mentions"]
+    },
+    "guardrails": {
+      "scenario": "Uber reduces driver commission by 5% in top cities. Revenue per ride jumps 20% and gross profit soars!",
+      "hiddenProblem": "Drivers start going offline during peak hours, wait times increase 40%, and experienced drivers switch to competitors.",
+      "correctGuardrails": [
+        { "metric": "Driver online hours per week", "why": "If drivers reduce their hours, supply shrinks and riders can't get rides — killing the marketplace." },
+        { "metric": "Average rider wait time", "why": "Wait time directly reflects supply health. Rising wait times mean riders will switch to alternatives." },
+        { "metric": "Driver churn rate (monthly)", "why": "Losing experienced drivers means worse ride quality and less reliable supply in the long run." }
+      ],
+      "wrongGuardrails": [
+        { "metric": "Number of promo codes redeemed", "why": "Promo usage measures marketing effectiveness, not the health impact of a driver commission cut." },
+        { "metric": "App load time", "why": "Performance metrics aren't related to the marketplace health risk from lower driver pay." }
+      ]
+    },
+    "metricDrop": {
+      "metric": "Completed rides per active rider per month",
+      "dropPercent": 20,
+      "timeframe": "Last 2 weeks",
+      "segments": [
+        { "name": "Platform", "options": [
+          { "value": "iOS", "change": -18, "isClue": false },
+          { "value": "Android", "change": -22, "isClue": false }
+        ]},
+        { "name": "City", "options": [
+          { "value": "New York", "change": -5, "isClue": false },
+          { "value": "San Francisco", "change": -45, "isClue": true, "detail": "SF has the biggest drop — what's happening there?" },
+          { "value": "Chicago", "change": -8, "isClue": false },
+          { "value": "Los Angeles", "change": -10, "isClue": false }
+        ]},
+        { "name": "Ride Type", "options": [
+          { "value": "UberX", "change": -50, "isClue": true, "detail": "UberX is tanking! Premium rides are barely affected." },
+          { "value": "Uber Black", "change": -5, "isClue": false },
+          { "value": "Uber Pool", "change": -12, "isClue": false }
+        ]},
+        { "name": "Funnel Step", "options": [
+          { "value": "App Open", "change": -5, "isClue": false },
+          { "value": "Ride Requested", "change": -8, "isClue": false },
+          { "value": "Driver Matched", "change": -55, "isClue": true, "detail": "Requests are fine but drivers aren't matching! Supply problem." }
+        ]}
+      ],
+      "rootCause": "A competitor launched an aggressive driver bonus campaign in San Francisco, poaching UberX drivers. Driver supply for UberX in SF dropped 60%, causing match failures and rider abandonment.",
+      "optimalClicks": 3
+    }
+  },
+  {
+    "id": "paywise",
+    "name": "PayWise",
+    "icon": "💰",
+    "color": "#6C5CE7",
+    "description": "A personal finance app that helps users track expenses, set budgets, and save money through automated insights and smart categorization.",
+    "businessGoal": "Help users actively manage their money by logging transactions, reviewing insights, and hitting savings goals each month.",
+    "northStar": {
+      "metric": "Weekly active users who log or review transactions",
+      "explanation": "Users who interact with their financial data weekly are building a money management habit. This drives savings goal progress, premium conversions, and long-term retention."
+    },
+    "northStarOptions": [
+      {
+        "metric": "Weekly active users who log or review transactions",
+        "correct": true,
+        "feedback": "This measures meaningful engagement — users actively managing their money, not just having the app installed. Weekly cadence fits natural budgeting cycles."
+      },
+      {
+        "metric": "Total linked bank accounts",
+        "correct": false,
+        "type": "vanity",
+        "feedback": "Linked accounts are a setup step, not ongoing engagement. Users might link accounts and never open the app again."
+      },
+      {
+        "metric": "Total money saved across all users",
+        "correct": false,
+        "type": "lagging",
+        "feedback": "Aggregate savings sounds impressive but doesn't tell you about individual user behavior. One wealthy user saving $100K skews this completely."
+      },
+      {
+        "metric": "Number of budget categories created",
+        "correct": false,
+        "type": "narrow",
+        "feedback": "Creating categories is a one-time setup action. Users don't repeatedly create categories — they repeatedly check and log transactions."
+      },
+      {
+        "metric": "Monthly subscription revenue",
+        "correct": false,
+        "type": "lagging",
+        "feedback": "Revenue is the outcome of delivering value, not the value itself. Users pay because the app helps them manage money, so measure the value first."
+      }
+    ],
+    "metricTree": {
+      "northStar": "Weekly active users who log or review transactions",
+      "branches": [
+        {
+          "category": "Activation",
+          "metrics": ["Bank account linked within first session", "First budget created within 48 hours"],
+          "description": "Getting users to set up and see first value"
+        },
+        {
+          "category": "Frequency",
+          "metrics": ["App opens per week", "Transaction logging frequency"],
+          "description": "Building the habit of checking finances regularly"
+        },
+        {
+          "category": "Retention",
+          "metrics": ["Day 30 retention rate", "Budget maintained for 3+ months"],
+          "description": "Long-term habit formation and stickiness"
+        },
+        {
+          "category": "Monetization",
+          "metrics": ["Free to premium conversion rate", "Savings goal completion rate"],
+          "description": "Users who get enough value to pay and save"
+        }
+      ],
+      "distractors": ["Social shares", "Customer service calls", "Partner bank count", "App store reviews written"]
+    },
+    "guardrails": {
+      "scenario": "PayWise sends 5 daily push notifications about spending (\"You spent $4 on coffee!\"). Weekly active users jump 35%!",
+      "hiddenProblem": "Users open the app to dismiss annoying notifications, not to actually manage money. Notification opt-out rates climb 50% and 1-star reviews mention 'notification spam'.",
+      "correctGuardrails": [
+        { "metric": "Notification opt-out rate", "why": "If users disable notifications, you lose a key re-engagement channel permanently." },
+        { "metric": "Average session depth (screens viewed)", "why": "If users only open and immediately close the app, the 'engagement' is hollow." },
+        { "metric": "App store rating trend", "why": "Rating drops from notification spam signal brand damage that takes months to recover from." }
+      ],
+      "wrongGuardrails": [
+        { "metric": "Total notifications sent", "why": "Measuring output (notifications sent) instead of outcome (user behavior change) misses the point entirely." },
+        { "metric": "Server response time", "why": "Backend performance isn't related to whether notification frequency is harming user experience." }
+      ]
+    },
+    "metricDrop": {
+      "metric": "Weekly active users who log or review transactions",
+      "dropPercent": 25,
+      "timeframe": "Last 3 weeks",
+      "segments": [
+        { "name": "Platform", "options": [
+          { "value": "iOS", "change": -24, "isClue": false },
+          { "value": "Android", "change": -26, "isClue": false },
+          { "value": "Web", "change": -10, "isClue": false }
+        ]},
+        { "name": "User Segment", "options": [
+          { "value": "Auto-sync users (linked bank)", "change": -8, "isClue": false },
+          { "value": "Manual entry users", "change": -48, "isClue": true, "detail": "Manual entry users dropped hard! Auto-sync users are fine." }
+        ]},
+        { "name": "Feature", "options": [
+          { "value": "Transaction logging", "change": -42, "isClue": true, "detail": "Transaction logging collapsed — the core action is broken!" },
+          { "value": "Budget review", "change": -15, "isClue": false },
+          { "value": "Insights tab", "change": -10, "isClue": false }
+        ]},
+        { "name": "Time", "options": [
+          { "value": "Before Oct 25", "change": 0, "isClue": false },
+          { "value": "After Oct 25", "change": -38, "isClue": true, "detail": "Started Oct 25 — matches the UI redesign launch." }
+        ]}
+      ],
+      "rootCause": "A UI redesign on Oct 25 moved the manual transaction entry button from the home screen to a nested menu. Manual entry users (who don't have linked bank accounts) can't find the core action, causing a 42% drop in transaction logging.",
+      "optimalClicks": 3
+    }
+  }
+]
+
