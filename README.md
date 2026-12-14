@@ -200,7 +200,7 @@ PORT=3001
 ### 3. Start the backend (port `3001`)
 
 ```bash
-node server/index.js
+node /index.jsserver
 ```
 
 ### 4. Start the frontend (port `5173`)
@@ -211,7 +211,8 @@ In a second terminal:
 npm run dev
 ```
 
-Open **http://localhost:5173**. Vite proxies `/api` requests to `http://localhost:3001`.
+Open :  http://localhost:5174/
+
 
 ### 5. Other scripts
 
@@ -290,6 +291,8 @@ Evaluates a player's Level 5 metric framework using `claude-sonnet-4-6`.
 - **LinkedIn**: www.linkedin.com/in/pushpraj-girase
 - **GitHub**: https://github.com/PushprajGirase/Metric_Quest.git
  M e t r i c _ Q u e s t 
+ 
+ #   M e t r i c _ Q u e s t 
  
  #   M e t r i c _ Q u e s t  
  
