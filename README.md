@@ -285,9 +285,11 @@ Evaluates a player's Level 5 metric framework using `claude-sonnet-4-6`.
 ## 12. Author & Contact
 
 - **Project**: Metric Quest
-- **Author**: _Your Name_
-- **Email**: _your.email@example.com_
-- **LinkedIn**: _linkedin.com/in/your-handle_
-- **GitHub**: _github.com/your-username/metric-quest_
-- **Documentation**: [`docs/PRD.md`](docs/PRD.md)#   M e t r i c _ Q u e s t  
+- **Author**:Pushpraj Girase
+- **Email**: Pushprajgirase498@gmail.com
+- **LinkedIn**: www.linkedin.com/in/pushpraj-girase
+- **GitHub**: https://github.com/PushprajGirase/Metric_Quest.git
+ M e t r i c _ Q u e s t 
+ 
+ #   M e t r i c _ Q u e s t  
  
