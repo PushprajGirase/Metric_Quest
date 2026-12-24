@@ -111,5 +111,8 @@ app.post('/api/evaluate', async (req, res) => {
   }
 });
 
-const PORT = process.env.PORT || 3001;
-app.listen(PORT, () => console.log(`Metric Quest server running on port ${PORT}`));
+const PORT = app.use(express.static('dist'));
+app.use((req, res, next) => {
+  if (req.method !== 'GET' || req.path.startsWith('/api')) return next();
+  res.sendFile('index.html', { root: 'dist' });
+});
