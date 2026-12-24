@@ -1,5 +1,11 @@
 # 🧭 Metric Quest
 
+<div align="center">
+  <a href="https://metric-quest.onrender.com"><b>🔗 Live Demo - Click Here</b></a>
+</div>
+
+> Note: Free hosting ki wajah se pehli baar khulne mein 1 minute lag sakta hai. AI scoring live demo mein band hai.
+
 > An interactive, AI-powered web game that teaches aspiring Product Managers how to choose North Star metrics, build metric trees, set guardrails, and diagnose metric drops, guided by **Metric Mitra**, an animated SVG mentor.
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
